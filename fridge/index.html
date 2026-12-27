@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pierce’s 22nd birthday</title>
+  <meta name="description" content="Open your invite.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f2a71b">
+  <!-- No og:url or canonical link on purpose: some apps would swap it in and drop the end of the link. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pierce’s 22nd birthday">
+  <meta property="og:description" content="Open your invite.">
+  <meta property="og:image" content="https://piersonnorris.github.io/birthday/fridge/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sniglet:wght@800&family=Figtree:wght@450;600;700&display=swap">
+  <link rel="stylesheet" href="../card.css">
+</head>
+<body class="fridge">
+  <div class="stage">
+    <main class="sheet" id="sheet" inert>
+      <div id="invite" hidden>
+        <div class="top"><div class="frame"><img id="photo" class="photo" data-photo="dance.jpg" data-gif="dance.gif" alt="Pierce dancing on a rooftop in a suit"></div><svg class="snacks" viewBox="0 0 120 170" aria-hidden="true">
+  <path fill="#d62839" d="M8 62q22 8 52 0l5 108H3z"/><path fill="#ffe56b" d="M10 98h48v34H10z"/><circle fill="#e07a00" cx="34" cy="115" r="11"/><path fill="#a81c2b" d="M8 62q22 8 52 0l-1-9q-24 7-50 0z"/>
+  <path fill="#1b8a4b" d="M86 0h14v34q14 12 14 34v102H72V68q0-22 14-34z"/><path fill="#e9f6ee" d="M72 86h42v40H72z"/><path fill="#ffe56b" d="M84 0h18v10H84z"/>
+</svg></div>
+        <h1 id="title" tabindex="-1">It’s Pierce’s 22nd birthday</h1>
+        <p class="facts"><span id="day"></span> <span id="time"></span> <span id="where"></span></p>
+        <p class="links"><a id="map" target="_blank" rel="noopener">Get directions</a> <a id="cal" download="pierces-birthday.ics">Add to calendar</a></p>
+        <p class="gift">Please come with $10 worth of snacks or drinks. That’s all the present I need, and a good time.</p>
+        <p class="guests">Bring as many people as you want, but check with me first so it doesn’t get too full.</p>
+        <a id="yes" class="yes">Email me what you’re bringing</a>
+        <p id="status" class="status" role="status">The email is already started. Add your snack or drink, and anyone you’d like to bring.</p>
+        <a id="no" class="no">I can’t make it</a>
+        <p class="backup">If no email opens, write to <span id="email"></span>. <button id="copy" type="button">Copy the address</button></p>
+      </div>
+      <div id="locked" hidden>
+        <h1>The end of this link is missing</h1>
+        <p>The full link ends with a # and 12 letters and numbers. Ask Pierce to send it to you again, then tap it instead of typing it.</p>
+      </div>
+      <noscript><p>This invite needs JavaScript. Turn it on, or ask Pierce for the details.</p></noscript>
+    </main>
+    <button class="cover" id="cover" type="button" aria-label="Pierce’s 22nd birthday. Open the invite"><svg viewBox="0 0 400 700" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <path fill="#c9ebe2" d="M-500-300h1400v1300h-1400z"/>
+  <path fill="#8fc7b9" d="M-500 176h1400v9h-1400z"/><path fill="#e3f6f1" d="M-500 185h1400v5h-1400z"/>
+  <g fill="#527f76"><rect x="346" y="76" width="16" height="78" rx="8"/><rect x="346" y="210" width="16" height="170" rx="8"/></g>
+  <g fill="#f4fbf9"><rect x="349" y="80" width="5" height="70" rx="2.5"/><rect x="349" y="214" width="5" height="162" rx="2.5"/></g>
+  <g class="title" font-size="86" text-anchor="middle" transform="translate(6 30) scale(.89)">
+    <text transform="translate(50 306) rotate(-7)" fill="#d62839">P</text><text transform="translate(100 300) rotate(5)" fill="#1d57c4">I</text><text transform="translate(152 308) rotate(-3)" fill="#e07a00">E</text><text transform="translate(210 300) rotate(6)" fill="#1b8a4b">R</text><text transform="translate(270 310) rotate(-6)" fill="#7a35b8">C</text><text transform="translate(326 302) rotate(4)" fill="#d62839">E</text>
+    <text transform="translate(72 400) rotate(6)" fill="#1b8a4b">I</text><text transform="translate(116 404) rotate(-5)" fill="#7a35b8">S</text>
+    <g font-size="128"><text transform="translate(206 424) rotate(-5)" fill="#e07a00">2</text><text transform="translate(284 418) rotate(6)" fill="#1d57c4">2</text></g>
+  </g>
+  <g transform="rotate(-3 180 540)"><path fill="#ffe56b" d="M96 474h176v128H96z"/><circle fill="#d62839" cx="184" cy="482" r="11"/><text class="hint" x="184" y="538" text-anchor="middle" fill="#2b3a37">Snacks inside.</text><text class="hint" x="184" y="568" text-anchor="middle" fill="#2b3a37">Tap to open</text></g>
+</svg></button>
+  </div>
+  <script src="../sealed.js"></script>
+  <script src="../card.js"></script>
+</body>
+</html>

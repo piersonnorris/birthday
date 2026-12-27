@@ -1,0 +1,10 @@
+{
+  "street": "123 Example Street",
+  "town": "Winnetka",
+  "mapQuery": "123 Example Street, Winnetka, IL",
+  "email": "you@example.com",
+  "start": "2026-12-30T19:00:00-06:00",
+  "day": "Wednesday, December 30",
+  "time": "Starts at 7:00 PM",
+  "key": ""
+}

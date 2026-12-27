@@ -1,0 +1,17 @@
+<svg viewBox="0 0 400 700" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <path fill="#0f6b4f" d="M-500-300h1400v1300h-1400z"/>
+  <g class="title" fill="#ffd3de" font-size="50" text-anchor="middle"><text x="200" y="136">Pierce’s 22nd</text><text x="200" y="190">birthday</text></g>
+  <path fill="#d9607f" d="M30 262h340v236H30z"/>
+  <path class="flap-open" fill="#ffb3c6" d="M30 262h340L212 402q-12 10-24 0z"/>
+  <path class="letter" fill="#e2f0fb" d="M46 272h308v216H46z"/>
+  <g class="pocket">
+    <path fill="#ff9db5" d="M30 262 200 400 370 262v236H30z"/>
+    <path fill="#f4839f" d="M30 498 184 378q16-12 32 0l154 120z"/>
+  </g>
+  <g class="flap">
+    <path fill="#ffb3c6" d="M30 262h340L212 402q-12 10-24 0z"/>
+    <circle fill="#c41e3a" cx="200" cy="384" r="34"/>
+    <text class="title" x="200" y="396" text-anchor="middle" fill="#fff" font-size="34">22</text>
+  </g>
+  <text class="hint" x="200" y="566" text-anchor="middle" fill="#ffd3de">Tap to open</text>
+</svg>

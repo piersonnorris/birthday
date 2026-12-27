@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pierce’s 22nd birthday</title>
+  <meta name="description" content="Open your invite.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0f6b4f">
+  <!-- No og:url or canonical link on purpose: some apps would swap it in and drop the end of the link. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pierce’s 22nd birthday">
+  <meta property="og:description" content="Open your invite.">
+  <meta property="og:image" content="https://piersonnorris.github.io/birthday/envelope/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@450;600;700&display=swap">
+  <link rel="stylesheet" href="../card.css">
+</head>
+<body class="envelope">
+  <div class="stage">
+    <main class="sheet" id="sheet" inert>
+      <div id="invite" hidden>
+        <div class="top"><div class="frame"><img id="photo" class="photo" data-photo="blue.jpg" alt="Pierce"></div></div>
+        <h1 id="title" tabindex="-1">It’s Pierce’s 22nd birthday</h1>
+        <p class="facts"><span id="day"></span> <span id="time"></span> <span id="where"></span></p>
+        <p class="links"><a id="map" target="_blank" rel="noopener">Get directions</a> <a id="cal" download="pierces-birthday.ics">Add to calendar</a></p>
+        <p class="gift">Please come with $10 worth of snacks or drinks. That’s all the present I need, and a good time.</p>
+        <p class="guests">Bring as many people as you want, but check with me first so it doesn’t get too full.</p>
+        <a id="yes" class="yes">Email me what you’re bringing</a>
+        <p id="status" class="status" role="status">The email is already started. Add your snack or drink, and anyone you’d like to bring.</p>
+        <a id="no" class="no">I can’t make it</a>
+        <p class="backup">If no email opens, write to <span id="email"></span>. <button id="copy" type="button">Copy the address</button></p>
+      </div>
+      <div id="locked" hidden>
+        <h1>The end of this link is missing</h1>
+        <p>The full link ends with a # and 12 letters and numbers. Ask Pierce to send it to you again, then tap it instead of typing it.</p>
+      </div>
+      <noscript><p>This invite needs JavaScript. Turn it on, or ask Pierce for the details.</p></noscript>
+    </main>
+    <button class="cover" id="cover" type="button" aria-label="Pierce’s 22nd birthday. Open the invite"><svg viewBox="0 0 400 700" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <path fill="#0f6b4f" d="M-500-300h1400v1300h-1400z"/>
+  <g class="title" fill="#ffd3de" font-size="50" text-anchor="middle"><text x="200" y="136">Pierce’s 22nd</text><text x="200" y="190">birthday</text></g>
+  <path fill="#d9607f" d="M30 262h340v236H30z"/>
+  <path class="flap-open" fill="#ffb3c6" d="M30 262h340L212 402q-12 10-24 0z"/>
+  <path class="letter" fill="#e2f0fb" d="M46 272h308v216H46z"/>
+  <g class="pocket">
+    <path fill="#ff9db5" d="M30 262 200 400 370 262v236H30z"/>
+    <path fill="#f4839f" d="M30 498 184 378q16-12 32 0l154 120z"/>
+  </g>
+  <g class="flap">
+    <path fill="#ffb3c6" d="M30 262h340L212 402q-12 10-24 0z"/>
+    <circle fill="#c41e3a" cx="200" cy="384" r="34"/>
+    <text class="title" x="200" y="396" text-anchor="middle" fill="#fff" font-size="34">22</text>
+  </g>
+  <text class="hint" x="200" y="566" text-anchor="middle" fill="#ffd3de">Tap to open</text>
+</svg></button>
+  </div>
+  <script src="../sealed.js"></script>
+  <script src="../card.js"></script>
+</body>
+</html>

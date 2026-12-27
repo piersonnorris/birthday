@@ -6,7 +6,7 @@
   <title>Pierce’s 22nd birthday</title>
   <meta name="description" content="Open your invite.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#eef3ff">
+  <meta name="theme-color" content="#23409a">
   <!-- No og:url or canonical link on purpose: some apps would swap it in and drop the end of the link. -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Pierce’s 22nd birthday">
@@ -21,17 +21,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@450;600;700&display=swap">
   <link rel="stylesheet" href="card.css">
 </head>
-<body class="pick">
-  <main>
-    <h1>Pick a card</h1>
-    <p>Every card opens to the same party.</p>
-    <ul>
-      <li><a href="house/"><img src="house/og.png" width="1200" height="630" alt="">Snowy house</a></li>
-      <li><a href="envelope/"><img src="envelope/og.png" width="1200" height="630" alt="">Envelope</a></li>
-      <li><a href="fridge/"><img src="fridge/og.png" width="1200" height="630" alt="">Fridge</a></li>
-      <li><a href="candles/"><img src="candles/og.png" width="1200" height="630" alt="">Candles</a></li>
-    </ul>
-  </main>
-  <script>for (const a of document.querySelectorAll("a")) a.hash = location.hash;</script>
+<body class="house">
+  <script>location.replace("house/" + location.hash);</script>
+  <noscript><p>This invite needs JavaScript. Turn it on, or ask Pierce for the details.</p></noscript>
 </body>
 </html>

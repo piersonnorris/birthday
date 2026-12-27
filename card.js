@@ -19,6 +19,14 @@ async function picture(file) {
   return URL.createObjectURL(new Blob([await open(new Uint8Array(await res.arrayBuffer()))]));
 }
 
+// The snowy house: a still picture of the dancing first, then the moving one.
+async function showDance() {
+  const { still, moving } = $("dancer").dataset;
+  $("dancer").src = await picture(still);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+    picture(moving).then((src) => { $("dancer").src = src; }).catch(() => {});
+}
+
 // The photo first, because it is small. The GIF takes its place once it has loaded.
 async function showPhoto() {
   const { photo, gif } = $("photo").dataset;
@@ -66,7 +74,7 @@ function fill(d) {
 }
 
 const ready = unseal(decodeURIComponent(location.hash.slice(1)).trim())
-  .then((d) => { fill(d); $("invite").hidden = false; return showPhoto().catch(() => {}); })
+  .then((d) => { fill(d); $("invite").hidden = false; return Promise.allSettled([showPhoto(), $("dancer") && showDance()]); })
   .catch(() => { $("locked").hidden = false; });
 
 document.body.classList.add("lit");

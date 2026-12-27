@@ -10,7 +10,7 @@ const here = (p) => new URL(p, import.meta.url);
 const read = (p) => readFileSync(here(p), "utf8").trim();
 
 const CARDS = {
-  house: { name: "Snowy house", photo: "smile.jpg", theme: "#23409a", font: "Bagel+Fat+One" },
+  house: { name: "Snowy house", photo: "blue.jpg", still: "dancer.webp", moving: "dancing.webp", theme: "#23409a", font: "Bagel+Fat+One" },
   envelope: { name: "Envelope", photo: "blue.jpg", theme: "#0f6b4f", font: "Caprasimo" },
   fridge: { name: "Fridge", photo: "dance.jpg", gif: "dance.gif", theme: "#f2a71b", font: "Sniglet:wght@800" },
   candles: { name: "Candles", photo: "blue.jpg", theme: "#4b1d7a", font: "Shrikhand" },
@@ -35,7 +35,7 @@ const lock = async (content) => {
 };
 const data = await lock(new TextEncoder().encode(JSON.stringify(secret)));
 mkdirSync(here("locked/"), { recursive: true });
-for (const file of new Set(Object.values(CARDS).flatMap((c) => [c.photo, c.gif]).filter(Boolean)))
+for (const file of new Set(Object.values(CARDS).flatMap((c) => [c.photo, c.gif, c.still, c.moving]).filter(Boolean)))
   writeFileSync(here(`locked/${file}.bin`), await lock(readFileSync(here(`photos.local/${file}`))));
 const b64 = (b) => Buffer.from(b).toString("base64");
 writeFileSync(here("sealed.js"),
@@ -66,7 +66,35 @@ const head = (title, theme, fonts, up, image) => `<!doctype html>
   <link rel="stylesheet" href="${up}card.css">
 </head>`;
 
-const shelf = read("covers/shelf.svg");
+const shelf = read("covers/shelf.svg"), table = read("covers/table.svg");
+const facts = `<p class="facts"><span id="day"></span> <span id="time"></span> <span id="where"></span></p>`;
+const links = `<p class="links"><a id="map" target="_blank" rel="noopener">Get directions</a> <a id="cal" download="pierces-birthday.ics">Add to calendar</a></p>`;
+const backup = `<p class="backup">If no email opens, write to <span id="email"></span>. <button id="copy" type="button">Copy the address</button></p>`;
+
+// The snowy house, the card Pierce picked: short, with Pierce dancing on the ping-pong table.
+const basement = (c) => `
+        <div class="scene"><img id="dancer" data-still="${c.still}" data-moving="${c.moving}" alt="Pierce dancing in a suit on a ping-pong table">${table}</div>
+        <h1 id="title" tabindex="-1">It’s Pierce’s 22nd birthday</h1>
+        <div class="when"><img id="photo" class="photo" data-photo="${c.photo}" alt="Pierce">${facts}</div>
+        ${links}
+        <p class="gift">Ping-pong and beer pong in the basement. Bring $10 worth of snacks or drinks. That’s all the present I need, and a good time.</p>
+        <p class="guests">Want to bring people? Check with me first.</p>
+        <a id="yes" class="yes">Email me what you’re bringing</a>
+        <a id="no" class="no">I can’t make it</a>
+        <p id="status" class="status" role="status"></p>
+        ${backup}`;
+
+const classic = (id, card) => `
+        <div class="top"><div class="frame"><img id="photo" class="photo" data-photo="${card.photo}"${card.gif ? ` data-gif="${card.gif}" alt="Pierce dancing on a rooftop in a suit"` : ` alt="Pierce"`}></div>${id === "fridge" ? shelf : ""}</div>
+        <h1 id="title" tabindex="-1">It’s Pierce’s 22nd birthday</h1>
+        ${facts}
+        ${links}
+        <p class="gift">Please come with $10 worth of snacks or drinks. That’s all the present I need, and a good time.</p>
+        <p class="guests">Bring as many people as you want, but check with me first so it doesn’t get too full.</p>
+        <a id="yes" class="yes">Email me what you’re bringing</a>
+        <p id="status" class="status" role="status">The email is already started. Add your snack or drink, and anyone you’d like to bring.</p>
+        <a id="no" class="no">I can’t make it</a>
+        ${backup}`;
 for (const [id, card] of Object.entries(CARDS)) {
   const cover = read(`covers/${id}.svg`);
   mkdirSync(here(`${id}/`), { recursive: true });
@@ -74,17 +102,7 @@ for (const [id, card] of Object.entries(CARDS)) {
 <body class="${id}">
   <div class="stage">
     <main class="sheet" id="sheet" inert>
-      <div id="invite" hidden>
-        <div class="top"><div class="frame"><img id="photo" class="photo" data-photo="${card.photo}"${card.gif ? ` data-gif="${card.gif}" alt="Pierce dancing on a rooftop in a suit"` : ` alt="Pierce"`}></div>${id === "fridge" ? shelf : ""}</div>
-        <h1 id="title" tabindex="-1">It’s Pierce’s 22nd birthday</h1>
-        <p class="facts"><span id="day"></span> <span id="time"></span> <span id="where"></span></p>
-        <p class="links"><a id="map" target="_blank" rel="noopener">Get directions</a> <a id="cal" download="pierces-birthday.ics">Add to calendar</a></p>
-        <p class="gift">Please come with $10 worth of snacks or drinks. That’s all the present I need, and a good time.</p>
-        <p class="guests">Bring as many people as you want, but check with me first so it doesn’t get too full.</p>
-        <a id="yes" class="yes">Email me what you’re bringing</a>
-        <p id="status" class="status" role="status">The email is already started. Add your snack or drink, and anyone you’d like to bring.</p>
-        <a id="no" class="no">I can’t make it</a>
-        <p class="backup">If no email opens, write to <span id="email"></span>. <button id="copy" type="button">Copy the address</button></p>
+      <div id="invite" hidden>${card.moving ? basement(card) : classic(id, card)}
       </div>
       <div id="locked" hidden>
         <h1>The end of this link is missing</h1>
@@ -106,18 +124,14 @@ for (const [id, card] of Object.entries(CARDS)) {
 `);
 }
 
-writeFileSync(here("index.html"), `${head("Pierce’s 22nd birthday", "#eef3ff", ["Bagel+Fat+One"], "", "house/og.png")}
-<body class="pick">
-  <main>
-    <h1>Pick a card</h1>
-    <p>Every card opens to the same party.</p>
-    <ul>${Object.entries(CARDS).map(([id, c]) => `
-      <li><a href="${id}/"><img src="${id}/og.png" width="1200" height="630" alt="">${c.name}</a></li>`).join("")}
-    </ul>
-  </main>
-  <script>for (const a of document.querySelectorAll("a")) a.hash = location.hash;</script>
+// The short link goes straight to the snowy house and keeps the key.
+writeFileSync(here("index.html"), `${head("Pierce’s 22nd birthday", CARDS.house.theme, ["Bagel+Fat+One"], "", "house/og.png")}
+<body class="house">
+  <script>location.replace("house/" + location.hash);</script>
+  <noscript><p>This invite needs JavaScript. Turn it on, or ask Pierce for the details.</p></noscript>
 </body>
 </html>
 `);
 
+console.log(`Short link: ${SITE}#${key}`);
 for (const id of Object.keys(CARDS)) console.log(`${CARDS[id].name}: ${SITE}${id}/#${key}`);

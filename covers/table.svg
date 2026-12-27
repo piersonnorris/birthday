@@ -1,0 +1,8 @@
+<svg class="table" viewBox="0 0 400 104" aria-hidden="true">
+  <g fill="#c23b2e"><path d="M22 34h22l-3 26H25zM46 34h22l-3 26H49zM70 34h22l-3 26H73zM34 6h22l-3 26H37zM58 6h22l-3 26H61z"/></g>
+  <path fill="#fff" d="M22 34h22l-.5 5h-21zM46 34h22l-.5 5h-21zM70 34h22l-.5 5h-21zM34 6h22l-.5 5h-21zM58 6h22l-.5 5h-21z"/>
+  <g transform="rotate(-24 338 36)"><path fill="#a8692f" d="M333 44h11v26h-11z"/><circle fill="#16224f" cx="338.500" cy="26" r="21"/><path fill="#a8692f" d="M322 40a21 21 0 0 0 33 0l-10 8h-13z"/></g>
+  <circle fill="#fff" cx="300" cy="52" r="8"/>
+  <path fill="#23409a" d="M6 60h388v20H6z"/><path fill="#fff" d="M6 60h388v5H6z"/>
+  <path fill="#16224f" d="M44 80h11v24H44zM345 80h11v24h-11z"/>
+</svg>
